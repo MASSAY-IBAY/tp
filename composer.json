@@ -1,0 +1,21 @@
+{
+    "name": "rdc-meteo/pro",
+    "description": "Application météorologique pour la RDC",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "RDC Météo",
+            "email": "info@rdcmeteo.com"
+        }
+    ],
+    "require": {
+        "php": ">=7.4"
+    },
+    "autoload": {
+        "files": [
+            "config/database.php",
+            "includes/functions.php"
+        ]
+    }
+}

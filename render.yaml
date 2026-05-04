@@ -1,0 +1,37 @@
+services:
+  - type: web
+    name: rdc-meteo-pro
+    runtime: php
+    plan: free
+    buildCommand: composer install
+    startCommand: php -S 0.0.0.0:$PORT
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: DB_HOST
+        fromDatabase:
+          name: rdc-meteo-db
+          property: host
+      - key: DB_USER
+        fromDatabase:
+          name: rdc-meteo-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: rdc-meteo-db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: rdc-meteo-db
+          property: name
+      - key: DB_PORT
+        fromDatabase:
+          name: rdc-meteo-db
+          property: port
+      - key: OPENWEATHER_API_KEY
+        sync: false
+
+  - type: pserv
+    name: rdc-meteo-db
+    ipAllowList: []
+    plan: free
